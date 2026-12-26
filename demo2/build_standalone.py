@@ -25,9 +25,10 @@ def main():
         encoded = base64.b64encode(path.read_bytes()).decode("ascii")
         images[f"assets/{path.relative_to(ASSETS).as_posix()}"] = f"data:{mime};base64,{encoded}"
 
-    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8") + "\n" + (ROOT / "earn.css").read_text(encoding="utf-8") + "\n" + (ROOT / "game-shell.css").read_text(encoding="utf-8")
     app = (ROOT / "app.js").read_text(encoding="utf-8")
     account = (ROOT / "account-pages.js").read_text(encoding="utf-8")
+    earn = (ROOT / "earn-pages.js").read_text(encoding="utf-8")
     asset_map = json.dumps(images, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     hydrate = """
 const embeddedAssets = ASSET_DATA;
@@ -55,6 +56,7 @@ render = function () { renderWithAssets(); hydrateAssets(); };
   <div id="app"></div>
   <script>{script_safe(app)}</script>
   <script>{script_safe(account)}</script>
+  <script>{script_safe(earn)}</script>
   <script>{script_safe(hydrate)}</script>
 </body>
 </html>
